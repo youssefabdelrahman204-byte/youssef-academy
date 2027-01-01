@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youssef Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6fb;color:#111;padding-bottom:85px}
+button{cursor:pointer;border:0;font-family:Arial}
+.top{background:#fff;padding:14px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0001}
+.logo{width:48px;height:48px;border-radius:50%;background:#123c8c;color:#fff;display:grid;place-items:center;font-weight:bold;font-size:22px}
+.top input{flex:1;padding:13px;border:1px solid #ddd;border-radius:14px;font-size:16px}
+.icon{background:#eef3ff;border-radius:12px;padding:12px;font-size:18px}
+.banner{margin:14px;background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;border-radius:22px;padding:22px}
+.banner h1{margin:0;font-size:28px}.banner p{opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 10px #0001}
+.card b{font-size:28px;color:#123c8c}.card p{color:#666;margin:5px 0 0}
+h2{padding:0 14px;margin:22px 0 10px}
+.tracks{display:flex;gap:8px;overflow:auto;padding:0 14px}
+.tracks button{white-space:nowrap;padding:11px 16px;border-radius:20px;background:#fff;border:1px solid #ddd}
+.tracks button.on{background:#123c8c;color:#fff}
+.grid{padding:14px;display:grid;gap:14px}
+.course{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 12px #0001}
+.cover{height:130px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
+.course div{padding:15px}.course h3{margin:0 0 6px}.course p{color:#666;margin:4px 0}
+.course button{width:100%;padding:13px;border-radius:14px;background:#123c8c;color:#fff;font-weight:bold;font-size:16px}
+.page{display:none}.page.on{display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 12px #0002;z-index:9}
+.bottom button{flex:1;background:none;padding:10px 2px;font-size:13px;color:#555}
+.bottom button.on{color:#123c8c;font-weight:bold}
+input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:14px;font-size:16px;background:#fff}
+.main{width:100%;padding:14px;border-radius:14px;background:#123c8c;color:#fff;font-weight:bold;font-size:16px}
+#login{position:fixed;inset:0;background:#f4f6fb;z-index:20;padding:18px;overflow:auto}
+.loginCard{max-width:480px;margin:25px auto;background:#fff;border-radius:26px;padding:24px;text-align:center;box-shadow:0 4px 20px #0001}
+.bigLogo{width:95px;height:95px;margin:auto;border-radius:50%;background:#123c8c;color:#fff;display:grid;place-items:center;font-size:42px;font-weight:bold}
+</style></head><body>
+
+<div id="login"><div class="loginCard">
+<div class="bigLogo">Y</div>
+<h1>Youssef Academy</h1>
+<p>Learn Smart, Score High<br>منصة بكالوريا 2027 لكل المسارات</p>
+<input id="name" placeholder="👤 الاسم بالكامل">
+<input id="phone" placeholder="📱 رقم الهاتف" inputmode="tel">
+<input id="pass" type="password" placeholder="🔒 كلمة السر">
+<select id="grade"><option>الصف الأول الثانوي</option><option selected>الصف الثاني الثانوي</option><option>الصف الثالث الثانوي</option></select>
+<select id="track">
+<option>الطب وعلوم الحياة</option><option>الهندسة وعلوم الحاسب</option>
+<option>الأعمال</option><option>الآداب والفنون</option></select>
+<button class="main" onclick="enter()">إنشاء حساب / تسجيل الدخول</button>
+</div></div>
+
+<header class="top">
+<button class="icon" onclick="alert('الإشعارات\\nالوضع الليلي\\nتسجيل الخروج')">☰</button>
+<input id="search" placeholder="ابحث عن مادة أو كورس 🔍" oninput="show()">
+<button class="icon" onclick="go('account',this)">👤</button>
+<div class="logo">Y</div>
+</header>
+
+<section id="home" class="page on">
+<div class="banner"><h1 id="hello">أهلًا بيك 👋</h1><p>Youssef Academy | بكالوريا 2027</p></div>
+<div class="stats">
+<div class="card"><b>0 ج</b><p>💰 المحفظة</p></div>
+<div class="card"><b id="saved">0</b><p>🎥 فيديوهات محفوظة</p></div>
+<div class="card"><b id="count">0</b><p>📚 كورسات حالية</p></div>
+<div class="card"><b>0</b><p>✅ كورسات منتهية</p></div>
+</div>
+<h2>اختار المسار</h2><div class="tracks" id="tracks"></div>
+<h2>الكورسات</h2><div class="grid" id="list"></div>
+</section>
+
+<section id="courses" class="page"><h2>كورساتي</h2><div class="grid" id="myList"></div></section>
+
+<section id="forum" class="page"><h2>المنتدى</h2><div class="grid">
+<div class="card"><h3>❓ استفسار علمي</h3><p>اسأل في أي مادة</p><button class="main">اكتب سؤالك</button></div>
+<div class="card"><h3>🛠️ دعم فني</h3><p>مشكلة في الحساب أو الكورس</p><button class="main">تواصل مع الدعم</button></div>
+</div></section>
+
+<section id="lives" class="page"><h2>اللايفات</h2><div class="grid">
+<div class="card"><h3>🔴 لايفات قادمة</h3><p>مفيش لايف محجوز لسه</p></div>
+<div class="card"><h3>📺 لايفات منتهية</h3><p>هتظهر هنا بعد انتهائها</p></div>
+</div></section>
+
+<section id="account" class="page"><h2>حسابي</h2><div class="grid">
+<div class="card" id="profile"></div>
+<button class="main" onclick="localStorage.removeItem('yaUser');location.reload()">تسجيل الخروج</button>
+</div></section>
+
+<nav class="bottom">
+<button class="on" onclick="go('home',this)">🏠<br>الرئيسية</button>
+<button onclick="go('courses',this)">📚<br>كورساتي</button>
+<button onclick="go('forum',this)">💬<br>المنتدى</button>
+<button onclick="go('lives',this)">🔴<br>اللايفات</button>
+<button onclick="go('account',this)">👤<br>حسابي</button>
+</nav>
+
+<script>
+const subjects=[
+["اللغة العربية","الأساسي","📖"],["اللغة الأجنبية الأولى","الأساسي","🌍"],["التاريخ المصري","الأساسي","🏺"],
+["الفيزياء","الطب وعلوم الحياة","⚛️"],["الرياضيات","الطب وعلوم الحياة","➗"],["الأحياء مستوى متقدم","الطب وعلوم الحياة","🧬"],["الكيمياء مستوى متقدم","الطب وعلوم الحياة","🧪"],
+["الكيمياء","الهندسة وعلوم الحاسب","🧪"],["البرمجة والذكاء الاصطناعي","الهندسة وعلوم الحاسب","🤖"],["الرياضيات مستوى متقدم","الهندسة وعلوم الحاسب","➗"],["الفيزياء مستوى متقدم","الهندسة وعلوم الحاسب","⚛️"],
+["المحاسبة","الأعمال","🧾"],["إدارة الأعمال","الأعمال","💼"],["الاقتصاد مستوى متقدم","الأعمال","📈"],["الرياضيات","الأعمال","➗"],
+["علم النفس","الآداب والفنون","🧠"],["اللغة الأجنبية الثانية","الآداب والفنون","🗣️"],["الجغرافيا مستوى متقدم","الآداب والفنون","🗺️"],["الإحصاء","الآداب والفنون","📊"],
+["الثقافة المالية","الإضافي","💰"],["التربية الدينية","الإضافي","🕌"],["التربية الرياضية","الإضافي","🏃"]];
+let filter="الكل",user=null;
+const $=id=>document.getElementById(id);
+["الكل","الأساسي","الطب وعلوم الحياة","الهندسة وعلوم الحاسب","الأعمال","الآداب والفنون","الإضافي"].forEach(t=>{
+let b=document.createElement("button");b.textContent=t;if(t=="الكل")b.className="on";
+b.onclick=()=>{filter=t;document.querySelectorAll(".tracks button").forEach(x=>x.classList.remove("on"));b.classList.add("on");show()};
+$("tracks").appendChild(b)});
+function enter(){
+if(!$("name").value||$("phone").value.length<10||$("pass").value.length<6)return alert("كمل الاسم ورقم الهاتف وكلمة سر 6 على الأقل");
+user={name:$("name").value,phone:$("phone").value,grade:$("grade").value,track:$("track").value};
+localStorage.setItem("yaUser",JSON.stringify(user));start()}
+function start(){
+if(!user)return;$("login").style.display="none";
+$("hello").textContent="أهلًا، "+user.name+" 👋";
+$("profile").innerHTML="<h3>"+user.name+"</h3><p>📱 "+user.phone+"</p><p>🎓 "+user.grade+"</p><p>🧭 "+user.track+"</p>";
+show()}
+function show(){
+let q=$("search").value;
+let data=subjects.filter(s=>(filter=="الكل"||s[1]==filter)&&s[0].includes(q));
+$("count").textContent=data.length;$("list").innerHTML="";$("myList").innerHTML="";
+data.forEach(s=>{
+let d=document.createElement("div");d.className="course";
+d.innerHTML='<div class="cover">'+s[2]+'</div><div><h3>'+s[0]+'</h3><p>'+s[1]+' | بكالوريا 2027</p><p>دروس وفيديوهات وامتحانات وواجبات</p><button onclick="alert(\'الكورس هيتفتح هنا لما نضيف الدروس\')">الدخول للكورس</button></div>';
+$("list").appendChild(d);$("myList").appendChild(d.cloneNode(true))})}
+function go(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
+document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("on"));if(btn)btn.classList.add("on");window.scrollTo(0,0)}
+try{user=JSON.parse(localStorage.getItem("yaUser"))}catch(e){}
+start();show();
+</script></body></html>
